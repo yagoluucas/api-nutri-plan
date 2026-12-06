@@ -21,6 +21,7 @@ import { buscarPacienteRouter } from "./modules/pacientes/buscarPaciente.js";
 import { cadastrarPacienteRouter } from "./modules/pacientes/cadastrarPaciente.js";
 import { deletarPacienteRouter } from "./modules/pacientes/deletarPaciente.js";
 import { deletarNutricionistaRouter } from "./modules/nutricionista/deleterNutricionista.js";
+import { instalarMcp } from "./modules/mcp/http.js";
 import helmet from "helmet";
 import { installConsoleRedaction, logger } from "./utils/logger.js";
 import {
@@ -65,6 +66,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use(readRateLimiter);
+const mcpLocal = instalarMcp(app);
 app.use(writeRateLimiter);
 
 app.use("/alimentos", recuperarAlimentosRouter);
@@ -88,6 +90,6 @@ app.use("/auth", authRouter);
 // Precisa ser o último middleware a ser chamado pois ele vai capturar os erros das rotas
 app.use(globalErrorHandle);
 
-app.listen(port, "0.0.0.0", () => {
+app.listen(port, mcpLocal ? "127.0.0.1" : "0.0.0.0", () => {
   logger.info("server_started", { port });
 });

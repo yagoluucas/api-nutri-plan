@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nutri Plan · Revisão</title>
+    <style>
+      body {
+        font: 16px/1.45 system-ui;
+        color: #15392e;
+        background: #f3f6f1;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        max-width: 700px;
+      }
+      section,
+      details {
+        background: white;
+        padding: 1.3rem;
+        margin: 1rem 0;
+        border-radius: 14px;
+        border: 1px solid #d1ded5;
+      }
+      label,
+      summary {
+        display: block;
+        font-weight: 600;
+        margin-top: 0.6rem;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        padding: 0.65rem;
+        border: 1px solid #789785;
+        border-radius: 7px;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      input,
+      select {
+        width: 100%;
+      }
+      button {
+        background: #17563f;
+        color: white;
+        margin: 0.7rem 0.3rem 0 0;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #status {
+        position: sticky;
+        top: 0;
+        background: #fff3cf;
+        padding: 0.75rem;
+      }
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+    </style>
+    <script defer src="/mcp-ui/app.js"></script>
+  </head>
+  <body>
+    <small>NUTRI PLAN · AMBIENTE DE TESTE</small>
+    <h1>Revisar plano alimentar</h1>
+    <p id="status" role="status">Use uma conta e um paciente de teste.</p>
+    <section id="login">
+      <label
+        >E-mail<input id="email" type="email" autocomplete="username"
+      /></label>
+      <label
+        >Senha<input
+          id="password"
+          type="password"
+          autocomplete="current-password" /></label
+      ><button id="enter">Entrar</button>
+    </section>
+    <main hidden id="workspace">
+      <button id="logout">Encerrar sessão</button>
+      <section>
+        <h2>Selecionar paciente</h2>
+        <label>Paciente do Nutri Plan<select id="patient"></select></label>
+        <label
+          >Referência da conversa<input
+            id="ref"
+            placeholder="mcr_…"
+            autocomplete="off"
+        /></label>
+        <button id="bind">Vincular conversa</button
+        ><button id="revoke">Revogar vínculo</button>
+        <p>
+          Confira o paciente antes de vincular. A referência só pode ser
+          vinculada uma vez.
+        </p>
+      </section>
+      <details hidden id="demo">
+        <summary>Testar localmente sem ChatGPT</summary>
+        <p>
+          Este teste usa as ferramentas MCP reais. Inicie uma conversa, vincule
+          o paciente acima e escolha um alimento para criar um exemplo de uma
+          refeição.
+        </p>
+        <button id="start">Iniciar conversa de teste</button>
+        <label>Nome do alimento<input id="query" value="arroz" /></label
+        ><button id="search">Pesquisar</button>
+        <label>Alimento<select id="food"></select></label
+        ><button id="details">Consultar medidas</button>
+        <label>Medida<select id="measure"></select></label
+        ><label
+          >Quantidade<input
+            id="qty"
+            type="number"
+            min="0.01"
+            step="any"
+            value="1"
+        /></label>
+        <button id="create">Criar rascunho de teste</button>
+      </details>
+      <section>
+        <h2>Revisão profissional</h2>
+        <button id="list">Carregar rascunhos do paciente</button>
+        <label>Rascunhos recentes<select id="draft"></select></label
+        ><button id="read">Revisar versão selecionada</button>
+        <pre id="preview"></pre>
+        <button disabled id="save">Aprovar e criar plano ativo</button>
+        <p>
+          Cada aprovação cria um plano no cadastro do paciente. Confira o
+          conteúdo e evite aprovar a mesma versão duas vezes.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

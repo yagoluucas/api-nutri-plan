@@ -82,15 +82,16 @@ return { count, ttl }
 `;
 
 function getRateLimitKey(req: Request, policy: RateLimitPolicy) {
-  const ip = req.ip || req.socket.remoteAddress || "unknown";
+  const identity = policy.keyPrefix === "mcp" && req.nutricionistaId
+    ? req.nutricionistaId : req.ip || req.socket.remoteAddress || "unknown";
   const secret = obterChaveSensivel("JWT_SECRET");
 
-  const ipHash = crypto
+  const identityHash = crypto
     .createHmac("sha256", secret)
-    .update(ip)
+    .update(identity)
     .digest("hex");
 
-  return `nutri-plan:rate-limit:${policy.keyPrefix}:${ipHash}`;
+  return `nutri-plan:rate-limit:${policy.keyPrefix}:${identityHash}`;
 }
 
 function createRateLimitError(message: string) {
@@ -254,6 +255,10 @@ function createCategoryRateLimiter(
     }
   };
 }
+
+export const mcpRateLimiter = createCategoryRateLimiter(
+  { ...READ_POLICY, keyPrefix: "mcp", limit: 60 }, () => true,
+);
 
 const globalRateLimiter = createCategoryRateLimiter(
   GLOBAL_POLICY,
