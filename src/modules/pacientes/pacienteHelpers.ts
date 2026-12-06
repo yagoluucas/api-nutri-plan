@@ -20,16 +20,16 @@ function getIdNutricionistaAutenticado(req: Request, next: NextFunction) {
   return idNutricionista;
 }
 
+export function filtroPacienteAtivo(idPaciente: string, idNutricionista: string) {
+  return { _id: idPaciente, idNutricionista, archivedAt: { $exists: false } };
+}
+
 async function buscarPacienteAutorizado(
   idPaciente: string,
   idNutricionista: string,
   next: NextFunction,
 ) {
-  const paciente = await Paciente.findOne({
-    _id: idPaciente,
-    idNutricionista,
-    archivedAt: { $exists: false },
-  });
+  const paciente = await Paciente.findOne(filtroPacienteAtivo(idPaciente, idNutricionista));
 
   if (!paciente) {
     next(

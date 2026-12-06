@@ -1,4 +1,6 @@
 # Integração MCP — Nutri Plan
+> Para executar a versão experimental e consultar seus limites, siga [o guia atual](mcp-local.md). O restante deste documento descreve a proposta original.
+
 
 ## Objetivo
 
